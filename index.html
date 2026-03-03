@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Translation App</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/>
+                    <path d="M12 20h16M20 12v16M14 14l12 12M26 14l-12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <h1>TranslateHub</h1>
+            </div>
+            <p class="tagline">Real-Time Speech & Text Translation</p>
+        </header>
+
+        <!-- Mode Tabs -->
+        <div class="mode-tabs">
+            <button class="tab-btn active" data-mode="text">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+                Text Mode
+            </button>
+            <button class="tab-btn" data-mode="speech">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                    <line x1="12" y1="19" x2="12" y2="23"/>
+                    <line x1="8" y1="23" x2="16" y2="23"/>
+                </svg>
+                Speech Mode
+            </button>
+        </div>
+
+        <!-- Main Content -->
+        <main class="translation-panel">
+            <!-- Language Selectors -->
+            <div class="language-selector">
+                <div class="select-group">
+                    <label for="source-lang">From</label>
+                    <select id="source-lang">
+                        <option value="auto">Auto Detect</option>
+                        <option value="en" selected>English</option>
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                        <option value="it">Italian</option>
+                        <option value="pt">Portuguese</option>
+                        <option value="zh">Chinese</option>
+                        <option value="ja">Japanese</option>
+                        <option value="ko">Korean</option>
+                        <option value="ar">Arabic</option>
+                        <option value="ru">Russian</option>
+                        <option value="hi">Hindi</option>
+                    </select>
+                </div>
+
+                <button class="swap-btn" id="swap-langs" title="Swap Languages">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 16l-4-4m0 0l4-4m-4 4h18M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                </button>
+
+                <div class="select-group">
+                    <label for="target-lang">To</label>
+                    <select id="target-lang">
+                        <option value="en">English</option>
+                        <option value="es" selected>Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                        <option value="it">Italian</option>
+                        <option value="pt">Portuguese</option>
+                        <option value="zh">Chinese</option>
+                        <option value="ja">Japanese</option>
+                        <option value="ko">Korean</option>
+                        <option value="ar">Arabic</option>
+                        <option value="ru">Russian</option>
+                        <option value="hi">Hindi</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Text Translation Mode -->
+            <div class="translation-content" id="text-mode">
+                <div class="input-section">
+                    <div class="section-header">
+                        <span class="detected-lang" id="detected-lang">Enter text</span>
+                        <button class="clear-btn" id="clear-text" title="Clear">Clear</button>
+                    </div>
+                    <textarea 
+                        id="source-text" 
+                        placeholder="Type or paste text here..."
+                        rows="5"
+                    ></textarea>
+                    <div class="char-count">
+                        <span id="char-count">0</span> characters
+                    </div>
+                </div>
+
+                <button class="translate-btn" id="translate-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2v3"/>
+                        <path d="M11 19l4-9 4 9M13 17h6"/>
+                    </svg>
+                    Translate
+                </button>
+
+                <div class="output-section">
+                    <div class="section-header">
+                        <span class="output-lang" id="output-lang">Spanish</span>
+                        <div class="output-actions">
+                            <button class="action-btn" id="copy-btn" title="Copy Translation">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                </svg>
+                            </button>
+                            <button class="action-btn" id="speak-output-btn" title="Speak Translation">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="translation-output" id="translation-output">
+                        Translation will appear here...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Speech Translation Mode -->
+            <div class="translation-content hidden" id="speech-mode">
+                <div class="speech-status" id="speech-status">
+                    <div class="mic-container">
+                        <button class="mic-btn" id="mic-btn">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                <line x1="12" y1="19" x2="12" y2="23"/>
+                                <line x1="8" y1="23" x2="16" y2="23"/>
+                            </svg>
+                        </button>
+                        <div class="pulse-ring"></div>
+                    </div>
+                    <p class="status-text" id="status-text">Click to start speaking</p>
+                </div>
+
+                <div class="speech-input-display">
+                    <div class="speech-recognized">
+                        <label>You said:</label>
+                        <p id="recognized-text">-</p>
+                    </div>
+                    <div class="speech-translated">
+                        <label>Translation:</label>
+                        <p id="speech-translation">-</p>
+                    </div>
+                </div>
+
+                <div class="speech-controls">
+                    <button class="speak-translation-btn" id="speak-translation-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                        </svg>
+                        Speak Translation
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- History Section -->
+        <section class="history-section hidden" id="history-section">
+            <div class="history-header">
+                <h3>Translation History</h3>
+                <button id="clear-history">Clear History</button>
+            </div>
+            <div class="history-list" id="history-list">
+                <!-- History items will be added here -->
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Powered by Web Speech API & LibreTranslate</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay hidden" id="loading-overlay">
+        <div class="spinner"></div>
+        <p>Translating...</p>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast hidden" id="toast">
+        <span id="toast-message">Copied to clipboard!</span>
+    </div>
+
+    <script src="js/translator.js"></script>
+    <script src="js/speech.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+
